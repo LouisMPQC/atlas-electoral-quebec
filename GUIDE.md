@@ -104,3 +104,12 @@ Tests faits avec Playwright (Chromium préinstallé) sur un serveur local (`pyth
 - Le filtre « Type de vote » garde « Jour du scrutin » (jour seulement) et « Anticipation (BVA) ». Le tableau des bureaux reste par bureau réel (jour et BVA séparés).
 - Avant ce changement, les cartes montraient le jour du scrutin seulement, ce qui surestimait le PCQ dans Lévis (41 % des votes par anticipation) et faussait la comparaison avec 2022 et 2018 (déjà en votes complets).
 - Écart connu, antérieur : Laurier–Sainte-Marie 2021 (données transposées) compte 699 votes de moins que le total officiel.
+
+## Atlas des analyses (1er décembre 2026)
+
+- Adresse : `/analyses/` (accueil) et `/analyses/<slug>/` pour Lévis, Côte-du-Sud et Lotbinière-Frontenac. Non lié depuis le reste du site, non indexé.
+- Plan de ciblage du PQ : chaque section 2026 reçoit un type d'action (Mobiliser, Convaincre, Séduire) et une priorité (1, 2, plus tard) selon son potentiel en votes ; regroupement par secteur ; calendrier en 5 phases ; page Méthode. Hypothèses dans le dictionnaire `H` de `scripts/analyses.py`.
+- Accès fermé : tout le contenu est chiffré (AES-GCM, clé dérivée du code par PBKDF2). Le code n'est que dans l'argument de la commande, jamais dans le dépôt. Code : voir le document « atlas-codes-acces » du projet claude.ai (section Atlas des analyses).
+- Reconstruire (après `tout_reconstruire.sh`, qui produit les pages de circonscription lues par le script) : `python3 scripts/analyses.py CODE docs`. Gabarit : `gabarits/analyses.html`.
+- Noms des secteurs de Lévis (numérotés par Élections Québec) : facultatif, `donnees/analyses_noms.json` sous la forme `{"levis": {"Secteur 25": "Vieux-Lévis"}}`.
+- Ajouter une circonscription : l'ajouter à la liste `CIRCOS` du script.
