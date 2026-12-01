@@ -1,0 +1,31 @@
+name: Téléchargement du recensement 2021 (Statistique Canada)
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/recensement.yml', 'scripts/recensement_filtre.py']
+permissions:
+  contents: write
+jobs:
+  telecharger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Télécharger les fichiers officiels
+        run: |
+          mkdir -p rec brut && cd brut
+          try() { out=$1; shift; for u in "$@"; do if curl -fsSL -A "Mozilla/5.0" --retry 3 -o "$out" "$u"; then echo "OK $out <- $u"; ls -la "$out"; return 0; fi; echo "échec $u"; done; return 1; }
+          S=https://www12.statcan.gc.ca/census-recensement/2021
+          try profil.zip "$S/dp-pd/prof/details/download-telecharger/comp/GetFile.cfm?Lang=F&FILETYPE=CSV&GEONO=006" "$S/dp-pd/prof/details/download-telecharger/comp/GetFile.cfm?Lang=E&FILETYPE=CSV&GEONO=006"
+          try ad_limites.zip "$S/geo/sip-pis/boundary-limites/files-fichiers/lda_000b21a_f.zip" "$S/geo/sip-pis/boundary-limites/files-fichiers/lda_000b21a_e.zip"
+          for f in *.zip; do echo "== $f"; unzip -l "$f" | head -20; done
+      - name: Filtrer le Québec (aires de diffusion des divisions de recensement visées)
+        run: |
+          pip install pyshp pyproj >/dev/null
+          python3 scripts/recensement_filtre.py brut rec
+          ls -la rec
+      - name: Publier comme version « recensement »
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete recensement -y --cleanup-tag -R ${{ github.repository }} || true
+          gh release create recensement rec/* -R ${{ github.repository }} --title "Recensement 2021 par aire de diffusion" --notes "Extrait du Profil du recensement 2021 de Statistique Canada (aires de diffusion) et limites des aires de diffusion, pour les divisions de recensement couvertes par l'Atlas des analyses." --prerelease
