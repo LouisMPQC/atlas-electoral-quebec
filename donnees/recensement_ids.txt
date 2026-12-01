@@ -1,0 +1,12 @@
+# Caractéristiques du Profil du recensement 2021 utilisées par l'Atlas des analyses (une par ligne).
+1  # Population, 2021
+8
+9
+13
+24
+39
+41
+42
+50
+51
+57

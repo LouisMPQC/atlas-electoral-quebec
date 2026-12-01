@@ -4,203 +4,158 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f5f2">
 <title>__TITRE__</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23007aff'/%3E%3Ccircle cx='16' cy='16' r='8' stroke='%23fff' stroke-width='3' fill='none'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f4f5f2'/%3E%3Ccircle cx='11' cy='12' r='6' fill='%232fb35a'/%3E%3Ccircle cx='21' cy='20' r='6' fill='%231b3c8c'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
 :root{
- --bg:#f2f2f7;--card:#ffffff;--card2:#f7f7fa;--ink:#000;--ink2:rgba(60,60,67,.68);--ink3:rgba(60,60,67,.42);--sep:rgba(60,60,67,.14);
- --blue:#007aff;--green:#34c759;--orange:#ff9500;--gray:#aeaeb2;--red:#ff3b30;--fill:rgba(120,120,128,.12);
- --mob:#30b350;--conv:#ff8a00;--sed:#0a7cff;--later:#c7c7cc;
- --sh:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);
- --f:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;
- --fd:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;
- color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{
- --bg:#000;--card:#1c1c1e;--card2:#2c2c2e;--ink:#fff;--ink2:rgba(235,235,245,.68);--ink3:rgba(235,235,245,.38);--sep:rgba(84,84,88,.55);
- --fill:rgba(120,120,128,.24);--later:#48484a;--sh:none}}
+ --papier:#f4f5f2;--blanc:#fbfbf9;--encre:#1b3c8c;--graphite:#2a2c30;--gris:#6a6d73;--trait:#d9dbd6;--trait2:#c4c7c1;
+ --vert:#2fb35a;--jaune:#f2c230;--rouge:#e5484d;--surl:#ffe45c;
+ --f:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:17px/1.42 var(--f);-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
-button{font:inherit;color:inherit}
-a{color:var(--blue);text-decoration:none}
-.wrap{max-width:1120px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+body{background:var(--papier);color:var(--graphite);font:16px/1.45 var(--f);font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:var(--encre)}
+:focus-visible{outline:2.5px solid var(--encre);outline-offset:2px}
+.page{max-width:1280px;margin:0 auto;padding:22px max(18px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
 
 /* Verrou */
 #lock{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px}
-#lock form{width:100%;max-width:340px;text-align:center}
-.lk-ic{width:64px;height:64px;border-radius:16px;background:linear-gradient(160deg,#3a9bff,#0a60ff);margin:0 auto 18px;display:grid;place-items:center;box-shadow:0 10px 30px rgba(10,96,255,.3)}
-#lock h1{font:700 1.6rem/1.15 var(--fd);letter-spacing:-.02em}
-#lock p{color:var(--ink2);font-size:.95rem;margin:6px 0 24px}
-#code{width:100%;border:0;border-radius:14px;background:var(--card);box-shadow:var(--sh);padding:16px;font:600 1.7rem var(--fd);letter-spacing:.5em;text-indent:.5em;text-align:center;color:var(--ink);outline:none}
-#code:focus{box-shadow:0 0 0 3px rgba(0,122,255,.35)}
-#code::placeholder{letter-spacing:0;text-indent:0;font-size:1rem;font-weight:500;color:var(--ink3)}
-.btn{display:block;width:100%;margin-top:12px;border:0;border-radius:14px;background:var(--blue);color:#fff;font-weight:600;padding:15px;cursor:pointer}
-.btn:disabled{opacity:.5}
-#err{color:var(--red);font-size:.9rem;min-height:1.3em;margin-top:12px}
+#lock form{width:100%;max-width:330px}
+#lock .pas{display:flex;gap:7px;margin-bottom:22px}
+#lock .pas i{width:22px;height:22px;border-radius:50%}
+#lock h1{font-size:2.3rem;line-height:1;font-weight:800;letter-spacing:-.03em;color:var(--encre)}
+#lock p{color:var(--gris);margin:10px 0 22px}
+#code{width:100%;border:0;border-bottom:2.5px solid var(--graphite);background:transparent;padding:10px 2px;font:800 2rem var(--f);letter-spacing:.45em;color:var(--graphite);outline:none;border-radius:0}
+#code::placeholder{font-size:1.05rem;font-weight:400;letter-spacing:0;color:var(--gris)}
+#go{margin-top:18px;background:var(--encre);color:#fff;font-weight:600;padding:13px 22px;border-radius:999px}
+#go:disabled{opacity:.55}
+#err{color:var(--rouge);min-height:1.4em;margin-top:12px;font-weight:500}
 .shake{animation:sh .4s}
-@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes sh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 
-/* Barre de navigation */
-.nav{position:sticky;top:0;z-index:900;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid transparent;transition:border-color .2s}
-.nav.sc{border-color:var(--sep)}
-.nav .in{max-width:1120px;margin:0 auto;height:48px;padding:0 max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));display:flex;align-items:center;gap:10px}
-.nav .bk{display:flex;align-items:center;gap:2px;font-size:1.02rem;white-space:nowrap}
-.nav .tt{flex:1;text-align:center;font-weight:600;opacity:0;transition:opacity .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nav.sc .tt{opacity:1}
-.nav .rt{min-width:70px;text-align:right}
-.nav select{border:0;background:none;color:var(--blue);font:inherit;font-size:.95rem;cursor:pointer;max-width:150px}
-header.big{padding:8px 0 18px}
-.eyebrow{font-size:.8rem;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em}
-h1.lt{font:800 clamp(2.1rem,6vw,2.9rem)/1.05 var(--fd);letter-spacing:-.03em;margin:4px 0 6px}
-.sub{color:var(--ink2);font-size:1rem}
+/* En-tête */
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin-bottom:18px}
+.top h1{font-size:clamp(2.6rem,7vw,4.6rem);line-height:.92;font-weight:800;letter-spacing:-.045em;color:var(--encre)}
+.top .ctx{font-size:1.02rem;color:var(--graphite);max-width:46ch;margin-top:10px}
+.top .ctx b{font-weight:600}
+.circs{display:flex;gap:4px 16px;flex-wrap:wrap;font-size:.95rem}
+.circs a{text-decoration:none;color:var(--gris);padding:2px 0;border-bottom:2px solid transparent}
+.circs a[aria-current]{color:var(--graphite);border-color:var(--graphite);font-weight:600}
+.circs .ret{color:var(--encre)}
 
-/* Cartes et tuiles */
-.card{background:var(--card);border-radius:20px;box-shadow:var(--sh)}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
-.tile{padding:16px 18px}
-.tile .l{font-size:.8rem;color:var(--ink2);font-weight:500}
-.tile .v{font:700 1.75rem/1.1 var(--fd);letter-spacing:-.02em;margin-top:6px}
-.tile .s{font-size:.82rem;color:var(--ink3);margin-top:3px}
-.path{padding:18px 20px;margin-bottom:22px}
-.path h2{font:700 1.05rem var(--fd);margin-bottom:4px}
-.path .ex{font-size:.92rem;color:var(--ink2);margin-bottom:14px}
-.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--fill)}
-.bar i{display:block;height:100%}
-.leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:.86rem;color:var(--ink2)}
-.leg b{color:var(--ink);font-weight:600}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
-
-/* Contrôle segmenté */
-.segw{position:sticky;top:48px;z-index:800;padding:6px 0 12px;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--fill);border-radius:10px;padding:2px;max-width:560px;margin:0 auto}
-.seg button{border:0;background:none;padding:7px 4px;border-radius:8px;font-size:.92rem;font-weight:500;cursor:pointer;transition:background .2s}
-.seg button.on{background:var(--card);font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.12)}
-@media (prefers-color-scheme:dark){.seg button.on{background:#636366}}
-.view{display:none}.view.on{display:block}
-
-/* Carte géographique */
-.mapc{position:relative;overflow:hidden}
-#map{height:min(68vh,620px);min-height:360px;border-radius:20px;background:var(--card2)}
-.leaflet-container{font:inherit;background:var(--card2)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
-.chip{border:0;border-radius:999px;padding:7px 13px 7px 11px;background:var(--card);box-shadow:var(--sh);font-size:.88rem;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:opacity .2s}
-.chip.off{opacity:.38}
-.chip .dot{margin:0}
-.hint{font-size:.85rem;color:var(--ink3);margin-bottom:10px}
-.leaflet-control-attribution{font-size:10px;background:color-mix(in srgb,var(--card) 70%,transparent)!important}
-.leaflet-control-zoom a{background:var(--card)!important;color:var(--ink)!important;border-color:var(--sep)!important}
-.leaflet-tooltip.tt{background:var(--card);color:var(--ink);border:0;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.18);font:500 .85rem var(--f);padding:6px 10px}
+/* Disposition */
+.grille{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr);gap:22px;align-items:start}
+.mur{position:relative;background:var(--blanc);border:1px solid var(--trait2);padding:8px}
+#map{height:calc(100vh - 210px);min-height:440px;max-height:820px;background:#eceee9}
+.leaflet-container{font-family:var(--f);background:#eceee9}
+.leaflet-tile-pane{filter:grayscale(1) contrast(.92) brightness(1.04)}
+.leaflet-control-attribution{font-size:10px;background:rgba(251,251,249,.8)!important}
+.leaflet-bar a{border-radius:0!important;color:var(--graphite)!important}
+.past{width:26px;height:26px;border-radius:50%;background:var(--vert);color:#fff;font:800 12px/26px var(--f);text-align:center;box-shadow:1px 1.5px 0 rgba(0,0,0,.22);border:1.5px solid #fff;cursor:pointer}
+.past.j{background:var(--jaune);color:#3b2d00}
+.lbl{font:600 10px var(--f);color:var(--encre);text-shadow:0 0 3px #fff,0 0 3px #fff;white-space:nowrap;pointer-events:none}
+.leaflet-tooltip.tt{background:var(--blanc);border:1px solid var(--trait2);border-radius:0;box-shadow:none;font:500 13px var(--f);color:var(--graphite);padding:4px 8px}
 .leaflet-tooltip.tt::before{display:none}
+.feux{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.feu{display:inline-flex;align-items:center;gap:8px;padding:6px 13px 6px 7px;border:1.5px solid var(--graphite);border-radius:999px;font-weight:500;font-size:.93rem;background:var(--blanc)}
+.feu i{width:16px;height:16px;border-radius:50%}
+.feu .n{color:var(--gris);font-weight:400}
+.feu[aria-pressed=false]{border-color:var(--trait2);color:var(--gris)}
+.feu[aria-pressed=false] i{opacity:.35}
 
-/* Feuille (fiche de section) */
-#scrim{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:1900;opacity:0;pointer-events:none;transition:opacity .25s}
-#scrim.on{opacity:1;pointer-events:auto}
-#sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:min(560px,100%);max-height:86vh;overflow:auto;z-index:2000;background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.2);transition:transform .32s cubic-bezier(.2,.9,.3,1);padding:8px 20px calc(24px + env(safe-area-inset-bottom))}
-#sheet.on{transform:translate(-50%,0)}
-.grab{width:38px;height:5px;border-radius:3px;background:var(--sep);margin:2px auto 12px}
-.x{position:absolute;right:14px;top:12px;width:30px;height:30px;border-radius:50%;border:0;background:var(--fill);color:var(--ink2);font-size:1rem;cursor:pointer}
-#sheet h3{font:700 1.45rem/1.15 var(--fd);letter-spacing:-.02em;padding-right:40px}
-#sheet .meta{color:var(--ink2);font-size:.9rem;margin:3px 0 12px}
+/* Feuille de route */
+.feuille{position:sticky;top:16px}
+.feuille h2{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;color:var(--encre)}
+.feuille .sous{color:var(--gris);font-size:.95rem;margin:2px 0 12px}
+.liste{border-top:2.5px solid var(--graphite);max-height:calc(100vh - 260px);overflow:auto;overscroll-behavior:contain}
+.ligne{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 4px;border-bottom:1px solid var(--trait)}
+.ligne:hover{background:rgba(27,60,140,.05)}
+.ligne .d{width:26px;height:26px;border-radius:50%;font:800 12px/26px var(--f);text-align:center;color:#fff}
+.ligne .num{font-size:1.65rem;font-weight:800;letter-spacing:-.03em;color:var(--encre);line-height:1}
+.ligne .pq{font-size:.88rem;color:var(--gris);display:block;margin-top:3px}
+.ligne .g{font-weight:600;font-size:1rem;white-space:nowrap}
+.ligne .g small{display:block;font-weight:400;color:var(--gris);font-size:.75rem;text-align:right}
+.inter{font-size:.82rem;color:var(--gris);padding:14px 4px 6px;border-bottom:1px solid var(--trait)}
+.vide{padding:16px 4px;color:var(--gris)}
 
-/* Badges */
-.badges{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
-.bd{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px;font-size:.78rem;font-weight:600}
-.bd.mob{background:color-mix(in srgb,var(--mob) 16%,transparent);color:color-mix(in srgb,var(--mob) 85%,var(--ink))}
-.bd.conv{background:color-mix(in srgb,var(--conv) 18%,transparent);color:color-mix(in srgb,var(--conv) 80%,var(--ink))}
-.bd.sed{background:color-mix(in srgb,var(--sed) 15%,transparent);color:color-mix(in srgb,var(--sed) 85%,var(--ink))}
-.bd.p1{background:var(--ink);color:var(--card)}
-.bd.p2{background:var(--fill);color:var(--ink)}
-.bd.p3{background:var(--fill);color:var(--ink3)}
-.bd.fl{background:var(--fill);color:var(--ink2);font-weight:500}
-.why{font-size:.98rem;line-height:1.5}
-.why p+p{margin-top:8px}
-.kv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
-.kv div{background:var(--card2);border-radius:12px;padding:10px 10px 9px}
-.kv b{display:block;font:700 1.15rem var(--fd)}
-.kv span{font-size:.74rem;color:var(--ink2)}
-.pb{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:6px 0 6px}
-.pl{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.8rem;color:var(--ink2)}
-.act{display:flex;gap:10px;margin-top:16px}
-.act a{flex:1;text-align:center;background:var(--fill);border-radius:12px;padding:11px;font-weight:600;font-size:.92rem}
-
-/* Liste des secteurs */
-.slist{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
-.sc{padding:16px 18px 14px;cursor:pointer;transition:transform .15s}
-.sc:active{transform:scale(.985)}
-.sc .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.sc h3{font:700 1.2rem/1.2 var(--fd);letter-spacing:-.015em}
-.sc .al{font-size:.82rem;color:var(--ink3)}
-.sc .rk{font:700 .8rem var(--fd);color:var(--ink3);white-space:nowrap}
-.sc .why{font-size:.93rem;color:var(--ink2);margin-top:2px}
-.mini{display:flex;gap:16px;margin-top:12px;font-size:.8rem;color:var(--ink2)}
-.mini b{display:block;color:var(--ink);font:700 1rem var(--fd);white-space:nowrap}
-.mini>div{min-width:0}
-.tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.tg button{border:0;border-radius:8px;background:var(--fill);padding:4px 9px;font-size:.8rem;font-weight:600;cursor:pointer}
-.tg button.mob{color:var(--mob)}.tg button.conv{color:var(--conv)}.tg button.sed{color:var(--sed)}
-.grp{font:700 1.3rem var(--fd);letter-spacing:-.02em;margin:22px 0 4px}
-.grp+.gs{font-size:.92rem;color:var(--ink2);margin-bottom:12px}
-
-/* Calendrier */
-.tl{position:relative;padding-left:30px;max-width:760px}
-.tl::before{content:"";position:absolute;left:10px;top:10px;bottom:10px;width:2px;background:var(--sep)}
-.ph{position:relative;margin-bottom:14px;padding:16px 18px}
-.ph::before{content:attr(data-n);position:absolute;left:-30px;top:16px;width:22px;height:22px;border-radius:50%;background:var(--c,var(--blue));color:#fff;font:700 .75rem/22px var(--fd);text-align:center;box-shadow:0 0 0 4px var(--bg)}
-.ph .when{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--c,var(--blue))}
-.ph h3{font:700 1.15rem var(--fd);margin:2px 0 6px}
-.ph p{font-size:.94rem;color:var(--ink2)}
-.ph ul{list-style:none;margin-top:10px;display:grid;gap:6px}
-.ph li{font-size:.92rem;display:flex;gap:8px;align-items:baseline}
-.ph li b{white-space:nowrap}
-.ph li span{color:var(--ink2)}
-
-/* Méthode */
-.doc{max-width:760px;padding:20px 22px}
-.doc h3{font:700 1.05rem var(--fd);margin:16px 0 4px}
-.doc h3:first-child{margin-top:0}
-.doc p,.doc li{font-size:.95rem;color:var(--ink2)}
-.doc ul{padding-left:20px;margin-top:4px}
+/* Fiche de porte */
+.fiche{position:fixed;inset:0;z-index:2000;display:none;background:rgba(42,44,48,.28)}
+.fiche.on{display:block}
+.carte{position:absolute;right:0;top:0;bottom:0;width:min(470px,100%);background:var(--blanc);border-left:1px solid var(--trait2);overflow:auto;padding:22px 24px calc(28px + env(safe-area-inset-bottom));animation:in .22s ease-out}
+@keyframes in{from{transform:translateX(30px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.carte{animation:none}}
+.carte .x{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--trait2);font-size:1.05rem;color:var(--gris)}
+.carte .bande{height:8px;margin:-22px -24px 18px}
+.carte h3{font-size:3.4rem;line-height:.9;font-weight:800;letter-spacing:-.045em;color:var(--encre)}
+.carte h3 small{display:block;font-size:.95rem;font-weight:500;letter-spacing:0;color:var(--gris);margin-bottom:6px}
+.carte .el{color:var(--gris);font-size:.95rem;margin-top:8px}
+.verbe{display:inline-flex;align-items:center;gap:8px;margin:16px 0 8px;font-weight:600;font-size:1.05rem}
+.verbe i{width:14px;height:14px;border-radius:50%}
+.pourquoi{font-size:1.02rem;max-width:42ch}
+.bloc{margin-top:22px;padding-top:14px;border-top:1.5px solid var(--graphite)}
+.bloc h4{font-size:1.02rem;font-weight:700;color:var(--encre);margin-bottom:8px}
+.traits{font-size:1.02rem;line-height:1.7}
+.traits mark{background:linear-gradient(transparent 12%,var(--surl) 12%,var(--surl) 88%,transparent 88%);color:inherit;padding:0 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sujets{list-style:none;display:grid;gap:8px}
+.sujets li{display:grid;grid-template-columns:18px 1fr;gap:8px;align-items:baseline}
+.sujets li::before{content:"";width:11px;height:11px;border:2px solid var(--graphite);border-radius:2px;transform:translateY(1px)}
+.sujets b{font-weight:600}
+.sujets span{color:var(--gris)}
+.phrase{font-size:1.08rem;color:var(--encre);border-left:4px solid var(--encre);padding:4px 0 4px 12px;margin-top:4px}
+.res{display:flex;height:12px;margin:6px 0 8px;border:1px solid var(--trait2)}
+.res i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:.85rem;color:var(--gris)}
+.leg span::before{content:"";display:inline-block;width:9px;height:9px;margin-right:5px;background:var(--c)}
+.chif{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.chif b{display:block;font-size:1.35rem;font-weight:800;letter-spacing:-.02em}
+.chif span{font-size:.8rem;color:var(--gris)}
+.boutons{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.boutons a{flex:1;min-width:140px;text-align:center;text-decoration:none;font-weight:600;padding:12px;border-radius:999px;border:1.5px solid var(--graphite);color:var(--graphite)}
+.boutons a.p{background:var(--encre);border-color:var(--encre);color:#fff}
+.note{font-size:.8rem;color:var(--gris);margin-top:16px}
 
 /* Accueil */
-.home{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
-.hc{display:block;color:inherit;padding:20px 20px 18px;transition:transform .15s}
-.hc:active{transform:scale(.985)}
-.hc .top{display:flex;justify-content:space-between;align-items:center}
-.hc h2{font:800 1.55rem/1.1 var(--fd);letter-spacing:-.025em}
-.hc .chev{color:var(--ink3);font-size:1.4rem}
-.hc .ln{font-size:.92rem;color:var(--ink2);margin:4px 0 14px}
-.hc .row{display:flex;gap:18px;margin-top:14px;font-size:.8rem;color:var(--ink2)}
-.hc .row b{display:block;color:var(--ink);font:700 1.15rem var(--fd)}
-.hc .pr{margin-top:12px;font-size:.88rem}
-.foot{margin-top:34px;text-align:center;font-size:.8rem;color:var(--ink3);line-height:1.6}
-.foot a{color:var(--ink2)}
+.acc h1{font-size:clamp(2.8rem,8vw,5.2rem);line-height:.9;font-weight:800;letter-spacing:-.05em;color:var(--encre);margin:10px 0 12px}
+.acc .ctx{max-width:52ch;font-size:1.05rem;margin-bottom:26px}
+.rang{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:end;text-decoration:none;color:inherit;padding:20px 0;border-top:2.5px solid var(--graphite)}
+.rang:last-of-type{border-bottom:2.5px solid var(--graphite)}
+.rang h2{font-size:clamp(1.9rem,5vw,3rem);line-height:1;font-weight:800;letter-spacing:-.035em;color:var(--encre)}
+.rang p{color:var(--graphite);margin-top:6px}
+.rang .pts{display:flex;gap:14px;font-weight:600;white-space:nowrap}
+.rang .pts span{display:inline-flex;align-items:center;gap:6px}
+.rang .pts i{width:13px;height:13px;border-radius:50%}
+.rang:hover h2{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.pied{margin-top:30px;font-size:.82rem;color:var(--gris);line-height:1.6;max-width:70ch}
+.pied button{color:var(--encre);text-decoration:underline;font-size:inherit}
+.meth{max-width:62ch}
+.meth h4{margin-top:14px}
+.meth p,.meth li{font-size:.95rem;color:var(--graphite);margin-top:4px}
+.meth ul{padding-left:18px}
 
-@media (max-width:700px){
- .tiles{grid-template-columns:1fr 1fr}
- .tiles .tile:first-child{grid-column:1/-1}
- .kv{grid-template-columns:1fr 1fr}
- .slist{grid-template-columns:1fr}
- #map{height:62vh}
- .nav select{max-width:118px}
- .nav.hs .tt{display:none}
- .nav.hs .in{justify-content:space-between}
+@media (max-width:900px){
+ .grille{grid-template-columns:1fr}
+ #map{height:58vh;min-height:340px}
+ .feuille{position:static}
+ .liste{max-height:none;overflow:visible}
+ .carte{width:100%;border-left:0}
 }
-@media print{.nav,.segw,#map,.chips,.hint{display:none}.view{display:block!important}.card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}}
+@media print{.mur,.feux,.circs{display:none}.grille{display:block}.liste{max-height:none;overflow:visible}}
 </style>
 </head>
 <body>
 <div id="lock">
  <form id="f" autocomplete="off">
-  <div class="lk-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></div>
-  <h1>Atlas des analyses</h1>
-  <p>Accès réservé. Entre ton code pour ouvrir les analyses.</p>
+  <div class="pas" aria-hidden="true"><i style="background:var(--vert)"></i><i style="background:var(--jaune)"></i><i style="background:var(--rouge)"></i></div>
+  <h1>Plan de terrain</h1>
+  <p>Accès réservé. Entre le code pour ouvrir.</p>
+  <label for="code" class="sr" style="position:absolute;left:-9999px">Code</label>
   <input id="code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="Code" autofocus>
-  <button class="btn" id="go" type="submit">Ouvrir</button>
+  <button id="go" type="submit">Ouvrir</button>
   <div id="err" role="alert"></div>
  </form>
 </div>
@@ -209,8 +164,7 @@ h1.lt{font:800 clamp(2.1rem,6vw,2.9rem)/1.05 var(--fd);letter-spacing:-.03em;mar
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 (function(){
-const BASE='__BASE__';
-const K='aeq_an_code';
+const BASE='__BASE__',K='aeq_an_code';
 const enc=JSON.parse(document.getElementById('charge').textContent);
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function ouvrir(code){
@@ -224,224 +178,129 @@ const f=document.getElementById('f'),inp=document.getElementById('code'),err=doc
 async function essai(code,auto){
  go.disabled=true;go.textContent='Ouverture…';err.textContent='';
  try{const D=await ouvrir(code);try{sessionStorage.setItem(K,code)}catch(e){}
-  document.getElementById('lock').remove();const app=document.getElementById('app');app.hidden=false;rendre(D);}
+  document.getElementById('lock').remove();const app=document.getElementById('app');app.hidden=false;rendre(app,D);}
  catch(e){try{sessionStorage.removeItem(K)}catch(x){}go.disabled=false;go.textContent='Ouvrir';
-  if(!auto){err.textContent=(window.DecompressionStream&&window.crypto&&crypto.subtle)?'Code incorrect.':'Ce navigateur est trop ancien pour ouvrir les analyses.';f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');inp.select();}}
+  if(!auto){err.textContent=(window.DecompressionStream&&window.crypto&&crypto.subtle)?'Code incorrect.':'Ce navigateur est trop ancien. Mets-le à jour pour ouvrir le plan.';f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');inp.select();}}
 }
 f.addEventListener('submit',e=>{e.preventDefault();if(inp.value.trim())essai(inp.value.trim());});
 let mem=null;try{mem=sessionStorage.getItem(K)}catch(e){}
 if(mem)essai(mem,true);
 
-/* ---------- Outils ---------- */
-const nf=new Intl.NumberFormat('fr-CA');
-const N=x=>nf.format(Math.round(x));
-const P1=x=>(x==null?'—':String(x.toFixed?x.toFixed(1):x).replace('.',','));
-const pc=x=>P1(x)+' %';
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const COL={PQ:'#1f6fd6',CAQ:'#46c3e6',PLQ:'#e8433a',QS:'#ff7a00',PCQ:'#5a3fa8',AUT:'#a1a1a6'};
-const NOMP={PQ:'PQ',CAQ:'CAQ',PLQ:'PLQ',QS:'QS',PCQ:'PCQ',AUT:'autres'};
-const CAT={mob:{t:'Mobiliser',c:'var(--mob)',h:'#30b350',v:'faire sortir le vote'},conv:{t:'Convaincre',c:'var(--conv)',h:'#ff8a00',v:'gagner la section'},sed:{t:'Séduire',c:'var(--sed)',h:'#0a7cff',v:'aller chercher les électeurs CAQ et QS'}};
-const PRT={1:'Priorité 1',2:'Priorité 2',3:'Plus tard'};
-const FLT={abst:'Participation faible',elan:'En progression',bva:'Fort vote par anticipation'};
+const nf=new Intl.NumberFormat('fr-CA'),N=x=>nf.format(Math.round(x));
+const P=x=>x==null?'–':String((Math.round(x*10)/10).toFixed(1)).replace('.',',');
+const pc=x=>P(x)+' %';
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const h=(t,a,html)=>{const e=document.createElement(t);if(a)for(const k in a)e.setAttribute(k,a[k]);if(html!=null)e.innerHTML=html;return e;};
-function nav(gauche,titre,droite){const n=h('div',{class:'nav'},'<div class="in"><div class="bk">'+gauche+'</div><div class="tt">'+esc(titre)+'</div><div class="rt">'+(droite||'')+'</div></div>');
- addEventListener('scroll',()=>n.classList.toggle('sc',scrollY>40),{passive:true});return n;}
-const CHEV='<svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2 10l8 8"/></svg>';
-function pied(){return h('div',{class:'foot'},'Atlas des analyses · Outil conçu par <b>Louis Morin Payette</b><br>Données : Élections Québec, élection générale du 5 octobre 2026 (votes complets par section). Les gains sont des estimations.<br><a href="'+BASE+'../">Atlas électoral du Québec</a>');}
+const COUL={1:'var(--vert)',2:'var(--jaune)',3:'var(--rouge)'},HEX={1:'#2fb35a',2:'#f2c230',3:'#e5484d'};
+const FEU={1:'Vert',2:'Jaune',3:'Rouge'};
+const PARTI={PQ:'#1b3c8c',CAQ:'#5ec6e8',PLQ:'#d9433b',QS:'#ff8a1f',PCQ:'#6a4bb3',AUT:'#a9acb0'};
+const NOMP={PQ:'PQ',CAQ:'CAQ',PLQ:'PLQ',QS:'QS',PCQ:'PCQ',AUT:'Autres'};
+const VERBE={mob:'Recruter et faire voter',conv:'Convaincre',sed:'Aller chercher les électeurs CAQ et QS'};
+const rang=r=>r===1?'1<sup>er</sup>':r+'<sup>e</sup>';
+function pied(D){const p=h('div',{class:'pied'},'Outil conçu par <b>Louis Morin Payette</b>. Données : Élections Québec (élection du 5 octobre 2026, votes complets par section) et Statistique Canada (recensement 2021). Les votes à gagner et les portraits sont des estimations pour orienter le terrain. <button type="button">Comment c’est calculé</button>');
+ p.querySelector('button').onclick=()=>methode(D);return p;}
 
-function rendre(D){
- const app=document.getElementById('app');
- if(D.page==='accueil')return accueil(app,D);
- return circ(app,D);
-}
+function rendre(app,D){if(D.page==='accueil')accueil(app,D);else circ(app,D);}
 
-/* ---------- Accueil ---------- */
 function accueil(app,D){
- document.title='Atlas des analyses';
- app.appendChild(nav('<a href="'+BASE+'../">'+CHEV+' Atlas</a>','Atlas des analyses',''));
- const w=h('div',{class:'wrap'});app.appendChild(w);
- w.appendChild(h('header',{class:'big'},'<div class="eyebrow">Parti Québécois · Chaudière-Appalaches et Côte-du-Sud</div><h1 class="lt">Atlas des analyses</h1><div class="sub">Où viser, à quel moment et pourquoi. Un plan de ciblage par circonscription, construit à partir des résultats de 2026 par section de vote.</div>'));
- const g=h('div',{class:'home'});w.appendChild(g);
- D.circ.forEach(c=>{
-  const r=c.res,pot=c.lev.gotv+c.lev.pers,cov=Math.min(100,100*pot/r.ecart);
-  const a=h('a',{class:'card hc',href:c.slug+'/'},
-  '<div class="top"><h2>'+esc(c.nom)+'</h2><span class="chev">›</span></div>'+
-  '<div class="ln">PQ '+(r.rang===1?'premier':r.rang+'<sup>e</sup>')+' avec '+pc(r.cpq)+' · '+N(r.ecart)+' votes derrière le '+r.gagnant+'</div>'+
-  '<div class="bar"><i style="width:'+(100*c.lev.gotv/r.ecart).toFixed(1)+'%;background:var(--mob)"></i><i style="width:'+(100*c.lev.pers/r.ecart).toFixed(1)+'%;background:var(--sed)"></i></div>'+
-  '<div class="row"><div><b>'+N(pot)+'</b>votes à aller chercher</div><div><b>'+Math.round(cov)+' %</b>de l’écart</div><div><b>'+(c.cnt.mob+c.cnt.conv+c.cnt.sed)+'</b>sections à viser</div></div>'+
-  (c.top.length?'<div class="pr"><span style="color:var(--ink2)">À viser d’abord :</span> <b>'+c.top.map(esc).join(', ')+'</b></div>':''));
-  g.appendChild(a);});
- w.appendChild(pied());
+ document.title='Plan de terrain';
+ const pg=h('div',{class:'page acc'});app.appendChild(pg);
+ pg.appendChild(h('div',{class:'circs'},'<a class="ret" href="'+BASE+'../">Atlas électoral</a>'));
+ pg.appendChild(h('h1',null,'Plan de terrain'));
+ pg.appendChild(h('p',{class:'ctx'},'Où envoyer les bénévoles, section de vote par section de vote. Vert : on y travaille dès la pré-campagne et pendant la campagne. Jaune : quand le vert est couvert. Rouge : on n’y investit pas.'));
+ D.circ.forEach(c=>{const r=c.res;
+  pg.appendChild(h('a',{class:'rang',href:c.slug+'/'},'<div><h2>'+esc(c.nom)+'</h2><p>PQ '+rang(r.rang)+' avec '+pc(r.cpq)+', '+N(r.ecart)+' votes derrière le '+r.gagnant+'.</p></div>'+
+  '<div class="pts"><span><i style="background:var(--vert)"></i>'+c.n[1]+'</span><span><i style="background:var(--jaune)"></i>'+c.n[2]+'</span><span><i style="background:var(--rouge)"></i>'+c.n[3]+'</span></div>'));});
+ pg.appendChild(pied(D));
 }
 
-/* ---------- Circonscription ---------- */
 function circ(app,D){
+ document.title=D.nom+' · Plan de terrain';
  const S={};D.secs.forEach(s=>S[s.k]=s);
- const r=D.res,pot=D.lev.gotv+D.lev.pers,reste=Math.max(0,r.ecart-pot);
- const nomSec=x=>x.alias?x.alias:x.nom;
- const secOf={};D.secteurs.forEach(x=>x.ks.forEach(k=>secOf[k]=x));
- const sel='<select aria-label="Autre circonscription" onchange="location.href=\''+BASE+'\'+this.value+\'/\'">'+D.liens.map(([s,n])=>'<option value="'+s+'"'+(s===D.slug?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select>';
- const nv=nav('<a href="'+BASE+'">'+CHEV+' Analyses</a>',D.nom,sel);nv.classList.add('hs');app.appendChild(nv);
- const w=h('div',{class:'wrap'});app.appendChild(w);
- const adv=r.gagnant==='PQ'?'':' derrière le '+r.gagnant;
- w.appendChild(h('header',{class:'big'},'<div class="eyebrow">'+esc(D.reg)+' · Plan de ciblage</div><h1 class="lt">'+esc(D.nom)+'</h1><div class="sub">Parti Québécois · à partir de l’élection du 5 octobre 2026</div>'));
+ const r=D.res,pg=h('div',{class:'page'});app.appendChild(pg);
+ const vert=D.secs.filter(s=>s.pr===1).sort((a,b)=>b.gain-a.gain),jaune=D.secs.filter(s=>s.pr===2).sort((a,b)=>b.gain-a.gain),rouge=D.secs.filter(s=>s.pr===3).sort((a,b)=>b.gain-a.gain);
+ const ordre={};vert.forEach((s,i)=>ordre[s.k]=i+1);jaune.forEach((s,i)=>ordre[s.k]=i+1);
+ const gv=vert.reduce((a,s)=>a+s.gain,0);
+ const top=h('div',{class:'top'});
+ top.innerHTML='<div><h1>'+esc(D.nom)+'</h1><p class="ctx">PQ '+rang(r.rang)+' avec <b>'+pc(r.cpq)+'</b>, '+N(r.ecart)+' votes derrière le '+r.gagnant+'. Les '+vert.length+' sections vertes peuvent rapporter environ <b>'+N(gv)+' votes</b>.</p></div>'+
+  '<nav class="circs" aria-label="Circonscriptions"><a class="ret" href="'+BASE+'">Toutes</a>'+D.liens.map(([s,n])=>'<a href="'+BASE+s+'/"'+(s===D.slug?' aria-current="page"':'')+'>'+esc(n)+'</a>').join('')+'</nav>';
+ pg.appendChild(top);
+ const g=h('div',{class:'grille'});pg.appendChild(g);
+ const gauche=h('div'),droite=h('aside',{class:'feuille'});g.append(gauche,droite);
+ const ON={1:true,2:true,3:true};
+ const feux=h('div',{class:'feux',role:'group','aria-label':'Afficher sur la carte'});gauche.appendChild(feux);
+ [[1,vert],[2,jaune],[3,rouge]].forEach(([p,L])=>{const b=h('button',{class:'feu','aria-pressed':'true'},'<i style="background:'+COUL[p]+'"></i>'+FEU[p]+' <span class="n">'+L.length+'</span>');
+  b.onclick=()=>{ON[p]=!ON[p];b.setAttribute('aria-pressed',ON[p]);styler();liste();};feux.appendChild(b);});
+ const mur=h('div',{class:'mur'},'<div id="map" role="region" aria-label="Carte des sections de vote"></div>');gauche.appendChild(mur);
 
- const cPQ=r.cand.find(c=>c[0]==='PQ');
- w.appendChild(h('div',{class:'tiles'},
-  '<div class="card tile"><div class="l">Résultat 2026</div><div class="v">'+(r.rang===1?'1<sup>er</sup>':r.rang+'<sup>e</sup>')+' · '+pc(r.cpq)+'</div><div class="s">'+(cPQ?esc(cPQ[1])+', ':'')+N(cPQ?cPQ[2]:0)+' votes</div></div>'+
-  '<div class="card tile"><div class="l">Écart à combler</div><div class="v">'+N(r.ecart)+'</div><div class="s">votes'+adv+'</div></div>'+
-  '<div class="card tile"><div class="l">Potentiel ciblé</div><div class="v">'+N(pot)+'</div><div class="s">votes dans les sections prioritaires</div></div>'));
+ droite.appendChild(h('h2',null,'Feuille de route'));
+ droite.appendChild(h('p',{class:'sous'},'Dans l’ordre où envoyer les bénévoles.'));
+ const ul=h('div',{class:'liste'});droite.appendChild(ul);
+ const lig=s=>{const b=h('button',{class:'ligne',type:'button'},'<span class="d" style="background:'+COUL[s.pr]+(s.pr===2?';color:#3b2d00':'')+'">'+(s.pr<3?ordre[s.k]:'')+'</span><span><span class="num">'+esc(s.n)+'</span><span class="pq">'+esc(s.court)+'</span></span><span class="g">+'+N(s.gain)+'<small>votes</small></span>');b.onclick=()=>fiche(s.k);return b;};
+ function liste(){ul.innerHTML='';let n=0;
+  if(ON[1]){vert.forEach(s=>{ul.appendChild(lig(s));n++;});}
+  if(ON[2]&&jaune.length){ul.appendChild(h('div',{class:'inter'},'Jaune : quand le vert est couvert'));jaune.forEach(s=>{ul.appendChild(lig(s));n++;});}
+  if(ON[3]&&rouge.length){ul.appendChild(h('div',{class:'inter'},'Rouge : on n’y investit pas'));rouge.forEach(s=>{ul.appendChild(lig(s));n++;});}
+  if(!n)ul.appendChild(h('div',{class:'vide'},'Active une couleur au-dessus de la carte pour voir ses sections.'));}
+ liste();
 
- const cov=Math.round(100*pot/r.ecart);
- let ex;
- if(cov>=100)ex='Les deux leviers suffisent à combler l’écart : le terrain peut faire gagner la circonscription.';
- else if(cov>=40)ex='Les deux leviers couvrent environ '+cov+' % de l’écart. Le reste, environ '+N(reste)+' votes, devra venir d’électeurs du '+r.gagnant+' qui ont le PQ comme deuxième choix : c’est là que le pointage des deuxièmes choix devient décisif.';
- else ex='Les deux leviers couvrent environ '+cov+' % de l’écart. Un renversement ne viendra pas du terrain seul : l’objectif réaliste est de bâtir la base, de consolider la deuxième place et d’être prêt si la vague nationale tourne.';
- w.appendChild(h('div',{class:'card path'},'<h2>Le chemin vers la victoire</h2><div class="ex">'+ex+'</div>'+
-  '<div class="bar"><i style="width:'+Math.min(100,100*D.lev.gotv/r.ecart).toFixed(1)+'%;background:var(--mob)"></i><i style="width:'+Math.min(100,100*D.lev.pers/r.ecart).toFixed(1)+'%;background:var(--sed)"></i></div>'+
-  '<div class="leg"><span><i class="dot" style="background:var(--mob)"></i>Faire voter nos partisans <b>'+N(D.lev.gotv)+'</b></span><span><i class="dot" style="background:var(--sed)"></i>Convaincre des électeurs CAQ et QS <b>'+N(D.lev.pers)+'</b></span>'+(reste?'<span><i class="dot" style="background:var(--fill)"></i>Reste à trouver <b>'+N(reste)+'</b></span>':'')+'</div>'));
-
- const vues=[['carte','Carte'],['secteurs','Secteurs'],['cal','Calendrier'],['meth','Méthode']];
- const sw=h('div',{class:'segw'}),sg=h('div',{class:'seg',role:'tablist'});sw.appendChild(sg);w.appendChild(sw);
- const V={};
- vues.forEach(([k,t])=>{const b=h('button',{role:'tab','data-v':k},t);b.onclick=()=>montrer(k);sg.appendChild(b);V[k]=h('section',{class:'view',id:'v-'+k});w.appendChild(V[k]);});
- function montrer(k,noScroll){sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===k));for(const x in V)V[x].classList.toggle('on',x===k);
-  if(k==='carte'&&MAP)setTimeout(()=>MAP.invalidateSize(),30);try{history.replaceState(null,'','#'+k)}catch(e){}
-  if(!noScroll){const y=sw.getBoundingClientRect().top+scrollY-48;if(scrollY>y)scrollTo({top:y,behavior:'smooth'});}}
-
- /* Textes */
- function pourquoi(s,court){
-  const c=s.cat,o=[];
-  if(c==='mob')o.push(s.ld==='PQ'?'Le PQ arrive premier ici avec '+pc(s.pq)+'.':'Le PQ y fait '+pc(s.pq)+', nettement mieux que dans l’ensemble de la circonscription ('+pc(r.cpq)+').');
-  if(c==='conv')o.push('Le PQ n’est qu’à '+P1(s.gap)+' points du '+s.ld+' (environ '+N(s.gapv)+' votes). Une bonne campagne de terrain peut renverser la section.');
-  if(c==='sed')o.push('Le PQ y fait '+pc(s.pq)+', mais '+N(s.pool)+' électeurs ont voté CAQ ou QS : c’est un réservoir à aller chercher.');
-  if(!court){
-   if(c==='mob')o.push('Chaque partisan qui reste à la maison est un vote perdu : on y recrute des bénévoles dès maintenant, puis on fait sortir le vote aux BVA et le jour du scrutin.');
-   if(c==='conv')o.push('Porte-à-porte et pointage en priorité pendant la campagne, puis rappel des appuis le jour du scrutin.');
-   if(c==='sed')o.push('On y installe la présence du PQ avant la campagne : porte-à-porte d’écoute, enjeux locaux, visibilité.');
-   if(s.fl.includes('abst'))o.push('La participation y est faible ('+pc(s.part)+', contre '+pc(D.med.part)+' en moyenne) : faire voter nos appuis rapporte beaucoup.');
-   if(s.fl.includes('elan')&&s.d22!=null)o.push('Le PQ y a gagné '+P1(s.d22)+' points depuis 2022 : l’élan est là.');
-   if(s.fl.includes('bva'))o.push('Beaucoup d’électeurs y votent par anticipation ('+pc(s.bvap)+' au '+esc(s.bva)+') : il faut avoir mobilisé avant les BVA.');
-  }
-  return o;}
- function pourquoiSec(x){
-  const o=[];
-  if(x.cat==='mob')o.push(x.ld==='PQ'?'Le PQ y arrive premier ('+pc(x.pq)+'). Secteur à protéger et à faire voter.':'Le PQ y fait '+pc(x.pq)+', au-dessus de sa moyenne ('+pc(r.cpq)+'). Base à solidifier et à faire voter.');
-  else if(x.cat==='conv')o.push('Le PQ est à '+P1(x.gap)+' points du '+x.ld+' : secteur à disputer pendant la campagne, section par section.');
-  else o.push('Le PQ y fait '+pc(x.pq)+'. Les électeurs CAQ et QS ('+pc(x.poolp)+' des votes) sont la cible : présence à bâtir avant la campagne.');
-  if(x.pr===3)o.push('Peu de potentiel par rapport au reste : visibilité générale seulement.');
-  return o.join(' ');}
-
- /* ----- Carte ----- */
- let MAP=null,LAY=null;const ON={mob:1,conv:1,sed:1,later:1};
- const vc=V.carte;
- const chips=h('div',{class:'chips'});vc.appendChild(chips);
- [['mob','Mobiliser'],['conv','Convaincre'],['sed','Séduire'],['later','Plus tard']].forEach(([k,t])=>{
-  const n=k==='later'?D.secs.filter(s=>s.pr===3).length:D.secs.filter(s=>s.cat===k&&s.pr<3).length;
-  const b=h('button',{class:'chip'},'<i class="dot" style="background:'+(k==='later'?'var(--later)':CAT[k].c)+'"></i>'+t+' <span style="color:var(--ink3)">'+n+'</span>');
-  b.onclick=()=>{ON[k]=!ON[k];b.classList.toggle('off',!ON[k]);styler();};chips.appendChild(b);});
- vc.appendChild(h('div',{class:'hint'},'Couleur vive : priorité 1. Couleur pâle : priorité 2. Touche une section pour savoir quoi y faire et pourquoi.'));
- const mc=h('div',{class:'card mapc'},'<div id="map"></div>');vc.appendChild(mc);
- function style(f){const s=S[f.properties.k];if(!s)return{weight:.5,color:'#888',fillOpacity:.05};
-  const later=s.pr===3,k=later?'later':s.cat,vis=ON[k];
-  const dark=matchMedia('(prefers-color-scheme: dark)').matches;
-  const fill=later?(dark?'#636366':'#b9b9be'):CAT[s.cat].h;
-  return{color:dark?'#000':'#fff',weight:.8,fillColor:fill,fillOpacity:vis?(later?.18:s.pr===1?.72:.36):0,opacity:vis?.9:.15};}
- function styler(){if(LAY)LAY.setStyle(style);}
+ let MAP=null,LAY=null,PAST=null;
+ const style=ft=>{const s=S[ft.properties.k];if(!s)return{weight:.4,color:'#999',fillOpacity:0};const v=ON[s.pr];
+  return{color:'#ffffff',weight:1,opacity:v?1:.3,fillColor:HEX[s.pr],fillOpacity:v?(s.pr===3?.34:.62):0};};
+ function styler(){if(!LAY)return;LAY.setStyle(style);PAST.clearLayers();poser();}
+ const centres={};
+ function poser(){[vert,jaune].forEach((Ls,i)=>{if(!ON[i+1])return;Ls.forEach(s=>{const c=centres[s.k];if(!c)return;
+  const m=Ls===vert||MAP.getZoom()>=14?L.marker(c,{icon:L.divIcon({className:'',html:'<div class="past'+(i?' j':'')+'">'+ordre[s.k]+'</div>',iconSize:[26,26]}),keyboard:false,title:'Section '+s.n}):null;
+  if(m){m.on('click',()=>fiche(s.k));PAST.addLayer(m);}});});}
  function carte(){
-  if(MAP||!window.L)return;
-  MAP=L.map('map',{zoomControl:true,attributionControl:true,preferCanvas:false,scrollWheelZoom:true,tap:true});
-  const dark=matchMedia('(prefers-color-scheme: dark)').matches,E='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_'+(dark?'Dark':'Light')+'_Gray_';
-  L.tileLayer(E+'Base/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:16,maxZoom:19,attribution:'Fond : Esri · Données : Élections Québec'}).addTo(MAP);
-  MAP.createPane('lab');MAP.getPane('lab').style.zIndex=450;MAP.getPane('lab').style.pointerEvents='none';
-  L.tileLayer(E+'Reference/MapServer/tile/{z}/{y}/{x}',{pane:'lab',maxNativeZoom:16,maxZoom:19}).addTo(MAP);
-  LAY=L.geoJSON(D.fc,{style,onEachFeature:(f,l)=>{const s=S[f.properties.k];if(!s)return;
-   l.bindTooltip('Section '+esc(s.n)+' · '+(s.pr===3?'Plus tard':CAT[s.cat].t),{className:'tt',sticky:true,direction:'top'});
-   l.on('click',()=>fiche(s.k));}}).addTo(MAP);
-  MAP.fitBounds(LAY.getBounds(),{padding:[10,10]});
+  if(!window.L)return;
+  MAP=L.map('map',{zoomControl:true,attributionControl:true,scrollWheelZoom:true});
+  const E='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_';
+  L.tileLayer(E+'Base/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:16,maxZoom:19,attribution:'Fond : Esri · Données : Élections Québec, Statistique Canada'}).addTo(MAP);
+  MAP.createPane('ref');MAP.getPane('ref').style.zIndex=420;MAP.getPane('ref').style.pointerEvents='none';
+  L.tileLayer(E+'Reference/MapServer/tile/{z}/{y}/{x}',{pane:'ref',maxNativeZoom:16,maxZoom:19}).addTo(MAP);
+  LAY=L.geoJSON(D.fc,{style,onEachFeature:(ft,l)=>{const s=S[ft.properties.k];if(!s)return;
+   if(!centres[s.k])centres[s.k]=s.c?[s.c[1],s.c[0]]:l.getBounds().getCenter();
+   l.bindTooltip('Section '+esc(s.n)+' · '+FEU[s.pr],{className:'tt',sticky:true,direction:'top'});l.on('click',()=>fiche(s.k));}}).addTo(MAP);
+  PAST=L.layerGroup().addTo(MAP);poser();
+  MAP.on('zoomend',()=>{PAST.clearLayers();poser();});
+  MAP.fitBounds(LAY.getBounds(),{padding:[12,12]});
  }
- const fbounds=ks=>{const b=L.latLngBounds([]);LAY.eachLayer(l=>{if(ks.includes(l.feature.properties.k))b.extend(l.getBounds());});return b;};
- function viser(ks){montrer('carte');setTimeout(()=>{carte();MAP.invalidateSize();const b=fbounds(ks);if(b.isValid())MAP.fitBounds(b,{padding:[30,30],maxZoom:16});},60);}
 
- /* ----- Fiche (feuille) ----- */
- const scrim=h('div',{id:'scrim'}),sheet=h('div',{id:'sheet',role:'dialog','aria-modal':'true'});document.body.append(scrim,sheet);
- const fermer=()=>{sheet.classList.remove('on');scrim.classList.remove('on');};
- scrim.onclick=fermer;addEventListener('keydown',e=>{if(e.key==='Escape')fermer();});
- function fiche(k){
-  const s=S[k],x=secOf[k];if(!s)return;
-  const tot=Object.values(s.parts).reduce((a,b)=>a+b,0)||100;
-  const ord=Object.keys(s.parts).filter(p=>s.parts[p]>0).sort((a,b)=>s.parts[b]-s.parts[a]);
-  let c=null;LAY&&LAY.eachLayer(l=>{if(l.feature.properties.k===k&&!c)c=l.getBounds().getCenter();});
-  sheet.innerHTML='<div class="grab"></div><button class="x" aria-label="Fermer">✕</button>'+
-  '<h3>Section '+esc(s.n)+'</h3><div class="meta">'+esc(x?nomSec(x):s.sec)+(s.mun&&s.mun!==(x&&x.nom)?' · '+esc(s.mun):'')+' · '+N(s.ins)+' électeurs</div>'+
-  '<div class="badges"><span class="bd p'+s.pr+'">'+PRT[s.pr]+'</span><span class="bd '+s.cat+'">'+CAT[s.cat].t+'</span>'+s.fl.map(f=>'<span class="bd fl">'+FLT[f]+'</span>').join('')+'</div>'+
-  '<div class="why">'+pourquoi(s).map(t=>'<p>'+t+'</p>').join('')+'</div>'+
-  '<div class="kv"><div><b>'+pc(s.pq)+'</b><span>PQ en 2026</span></div><div><b>'+(s.ld==='PQ'?'+'+P1(-s.gap):'−'+P1(s.gap))+'</b><span>'+(s.ld==='PQ'?'points d’avance':'points du '+s.ld)+'</span></div><div><b>'+(s.part!=null?pc(s.part):'—')+'</b><span>participation</span></div><div><b>+'+N(s.gain)+'</b><span>votes possibles</span></div></div>'+
-  '<div class="pb">'+ord.map(p=>'<i style="width:'+(100*s.parts[p]/tot)+'%;background:'+COL[p]+'"></i>').join('')+'</div>'+
-  '<div class="pl">'+ord.map(p=>'<span><i class="dot" style="background:'+COL[p]+'"></i>'+NOMP[p]+' '+pc(s.parts[p])+'</span>').join('')+'</div>'+
-  '<div class="pl" style="margin-top:10px">'+(s.d22!=null?'<span>Depuis 2022 : '+(s.d22>=0?'+':'−')+P1(Math.abs(s.d22))+' pts</span>':'')+'<span>Faire voter : +'+N(s.gotv)+'</span><span>Convaincre : +'+N(s.pers)+'</span>'+(s.bva?'<span>'+esc(s.bva)+' : '+pc(s.bvap)+' par anticipation</span>':'')+'</div>'+
-  '<div class="act">'+(c?'<a href="https://www.google.com/maps/dir/?api=1&destination='+c.lat.toFixed(5)+','+c.lng.toFixed(5)+'" target="_blank" rel="noopener">Itinéraire</a>':'')+'<a href="'+BASE+'../circonscription/'+D.slug+'/?s='+encodeURIComponent(k)+'" target="_blank" rel="noopener">Résultats détaillés</a></div>';
-  sheet.querySelector('.x').onclick=fermer;sheet.scrollTop=0;
-  scrim.classList.add('on');sheet.classList.add('on');}
+ /* Fiche */
+ const fi=h('div',{class:'fiche',role:'dialog','aria-modal':'true','aria-label':'Fiche de section'});document.body.appendChild(fi);
+ const fermer=()=>{fi.classList.remove('on');document.body.style.overflow='';};
+ fi.addEventListener('click',e=>{if(e.target===fi)fermer();});addEventListener('keydown',e=>{if(e.key==='Escape')fermer();});
+ function fiche(k){const s=S[k];if(!s)return;
+  const tot=Object.values(s.parts).reduce((a,b)=>a+b,0)||100,ord=Object.keys(s.parts).filter(p=>s.parts[p]>=.5).sort((a,b)=>s.parts[b]-s.parts[a]);
+  const c=centres[k],po=s.por;
+  let html='<div class="bande" style="background:'+COUL[s.pr]+'"></div><button class="x" aria-label="Fermer">✕</button>'+
+  '<h3><small>'+FEU[s.pr]+(s.pr<3?', numéro '+ordre[k]+' sur la feuille de route':'')+'</small>Section '+esc(s.n)+'</h3>'+
+  '<div class="el">'+(s.mun&&s.mun!==D.nom?esc(s.mun)+', ':'')+N(s.ins)+' électeurs inscrits</div>'+
+  '<div class="verbe"><i style="background:'+COUL[s.pr]+'"></i>'+(s.pr===3?'Pas de porte-à-porte prévu':VERBE[s.cat])+'</div>'+
+  '<p class="pourquoi">'+s.pourquoi+'</p>';
+  if(po){html+='<div class="bloc"><h4>Qui habite ici</h4><p class="traits">'+po.traits.map(t=>'<mark>'+esc(t)+'</mark>').join(', ')+'.</p></div>';
+   if(po.sujets.length)html+='<div class="bloc"><h4>De quoi parler</h4><ul class="sujets">'+po.sujets.map(x=>'<li><span><b>'+esc(x[0])+'</b> <span>'+esc(x[1])+'</span></span></li>').join('')+'</ul></div>';
+   if(po.phrase)html+='<div class="bloc"><h4>Pour ouvrir la conversation</h4><p class="phrase">« '+esc(po.phrase)+' »</p></div>';}
+  html+='<div class="bloc"><h4>Résultat en 2026</h4><div class="res">'+ord.map(p=>'<i style="width:'+(100*s.parts[p]/tot)+'%;background:'+PARTI[p]+'" title="'+NOMP[p]+'"></i>').join('')+'</div>'+
+  '<div class="leg">'+ord.map(p=>'<span style="--c:'+PARTI[p]+'">'+NOMP[p]+' '+pc(s.parts[p])+'</span>').join('')+'</div>'+
+  '<div class="chif"><div><b>'+(s.ld==='PQ'?'+'+P(-s.gap):'−'+P(s.gap))+'</b><span>'+(s.ld==='PQ'?'points d’avance':'points du '+s.ld)+'</span></div><div><b>'+(s.part!=null?pc(s.part):'–')+'</b><span>participation</span></div><div><b>'+(s.d22==null?'–':(s.d22>=0?'+':'−')+P(Math.abs(s.d22)))+'</b><span>points PQ depuis 2022</span></div></div></div>'+
+  '<div class="boutons">'+(c?'<a class="p" href="https://www.google.com/maps/dir/?api=1&destination='+(+c.lat||c[0]).toFixed(5)+','+(+c.lng||c[1]).toFixed(5)+'" target="_blank" rel="noopener">Itinéraire</a>':'')+'<a href="'+BASE+'../circonscription/'+D.slug+'/?s='+encodeURIComponent(k)+'" target="_blank" rel="noopener">Carte détaillée</a></div>'+
+  (po?'<p class="note">Portrait tiré du recensement 2021, estimé pour la section. Une moyenne ne dit rien de la personne à la porte : on écoute d’abord.</p>':'');
+  fi.innerHTML='<div class="carte">'+html+'</div>';fi.querySelector('.x').onclick=fermer;fi.classList.add('on');document.body.style.overflow='hidden';fi.querySelector('.x').focus();}
+ pg.appendChild(pied(D));
+ carte();
+}
 
- /* ----- Secteurs ----- */
- const vs=V.secteurs;
- const grp=[[1,'Priorité 1','Où concentrer l’équipe et les bénévoles.'],[2,'Priorité 2','À couvrir quand la priorité 1 est bien en main.'],[3,'Plus tard','Peu de potentiel : visibilité générale seulement.']];
- let rang=0;
- grp.forEach(([p,t,st])=>{
-  const L1=D.secteurs.filter(x=>x.pr===p);if(!L1.length)return;
-  vs.appendChild(h('div',{class:'grp'},t));vs.appendChild(h('div',{class:'gs'},st));
-  const g=h('div',{class:'slist'});vs.appendChild(g);
-  L1.forEach(x=>{rang++;
-   const top=x.top.map(k=>S[k]).filter(Boolean);
-   const card=h('div',{class:'card sc',tabindex:'0',role:'button'},
-    '<div class="hd"><div><h3>'+esc(nomSec(x))+'</h3>'+(x.alias?'<div class="al">'+esc(x.nom)+'</div>':'')+'</div><div class="rk">#'+rang+'</div></div>'+
-    '<div class="badges"><span class="bd '+x.cat+'">'+CAT[x.cat].t+'</span><span class="bd fl">'+x.n+' section'+(x.n>1?'s':'')+'</span>'+(x.n1?'<span class="bd fl">'+x.n1+' en priorité 1</span>':'')+'</div>'+
-    '<div class="why">'+pourquoiSec(x)+'</div>'+
-    '<div class="mini"><div><b>'+pc(x.pq)+'</b>PQ</div><div><b>'+(x.ld==='PQ'?'1<sup>er</sup>':'−'+P1(x.gap))+'</b>'+(x.ld==='PQ'?'rang':'pts du '+x.ld)+'</div><div><b>'+(x.part!=null?pc(x.part):'—')+'</b>participation</div><div><b>+'+N(x.gain1)+'</b>votes possibles</div></div>'+
-    (top.length?'<div class="tg">'+top.map(s=>'<button class="'+s.cat+'" data-k="'+s.k+'">'+esc(s.n)+'</button>').join('')+'</div>':''));
-   card.onclick=e=>{const b=e.target.closest('button[data-k]');if(b){e.stopPropagation();fiche(b.dataset.k);return;}viser(x.ks);};
-   card.onkeydown=e=>{if(e.key==='Enter')viser(x.ks);};
-   g.appendChild(card);});
- });
-
- /* ----- Calendrier ----- */
- const vcal=V.cal,tl=h('div',{class:'tl'});vcal.appendChild(tl);
- const SP=k=>S[k];
- const parCat=(c,p)=>D.secs.filter(s=>s.cat===c&&s.pr<=p).sort((a,b)=>b.gain-a.gain);
- const secsDe=(L,n)=>{const m=[];L.forEach(s=>{const x=secOf[s.k];if(x&&!m.includes(x))m.push(x);});return m.slice(0,n);};
- const li=(b,t)=>'<li><b>'+b+'</b><span>'+t+'</span></li>';
- const listeSec=L=>L.map(s=>s.n).join(', ');
- const mob1=parCat('mob',1),sed1=parCat('sed',1),conv=parCat('conv',2),abst=D.secs.filter(s=>s.cat==='mob'&&s.pr<3&&s.fl.includes('abst'));
- const phases=[
-  {n:1,c:'var(--mob)',when:'Dès maintenant',t:'Bâtir la base là où le PQ est fort',p:'Recruter des bénévoles et des membres, trouver des terrains pour les pancartes, repérer les leaders locaux. C’est dans ces secteurs que se trouvent les gens qui feront la campagne.',
-   items:secsDe(mob1,5).map(x=>li(esc(nomSec(x)),'sections '+listeSec(mob1.filter(s=>secOf[s.k]===x).slice(0,8))))},
-  {n:2,c:'var(--sed)',when:'6 à 12 mois avant',t:'Se faire voir dans les réservoirs',p:'Porte-à-porte d’écoute, présence aux événements, enjeux locaux. Les électeurs CAQ et QS doivent connaître le PQ et sa candidature avant que la campagne commence.',
-   items:secsDe(sed1,5).map(x=>li(esc(nomSec(x)),N(sed1.filter(s=>secOf[s.k]===x).reduce((a,s)=>a+s.pool,0))+' électeurs CAQ et QS dans les sections '+listeSec(sed1.filter(s=>secOf[s.k]===x).slice(0,8))))},
-  {n:3,c:'var(--conv)',when:'Campagne, semaines 1 à 4',t:'Convaincre et pointer',p:conv.length?'Le porte-à-porte et le pointage vont d’abord aux sections où le PQ peut l’emporter, puis aux réservoirs de priorité 1. Noter le deuxième choix de chaque électeur.':'Aucune section n’est à portée directe : le pointage va aux réservoirs de priorité 1 et aux bastions, pour identifier chaque appui et chaque deuxième choix.',
-   items:(conv.length?conv.slice(0,10).map(s=>li('Section '+esc(s.n),'à '+P1(s.gap)+' pts du '+s.ld+' · '+esc(nomSec(secOf[s.k]||{nom:s.sec})))):sed1.slice(0,6).map(s=>li('Section '+esc(s.n),N(s.pool)+' électeurs CAQ et QS · '+esc(nomSec(secOf[s.k]||{nom:s.sec})))))},
-  {n:4,c:'#af52de',when:'Vote par anticipation',t:'Faire voter tôt',p:'Rappels, transport et rappels encore, en commençant par les zones où le PQ a obtenu le plus de votes par anticipation en 2026.',
-   items:D.bz.slice(0,5).map(b=>li(esc(b.lab),N(b.pq)+' votes PQ en 2026 ('+pc(b.pqp)+')'+(b.secs.length?' · '+b.secs.map(n=>esc((D.secteurs.find(x=>x.nom===n)||{}).alias||n)).join(', '):'')))},
-  {n:5,c:'var(--red)',when:'Jour du scrutin',t:'Faire sortir le vote',p:'Toutes les forces sur les sections fortes du PQ, en commençant par celles où la participation est faible. Chaque appui identifié doit avoir voté avant la fermeture.',
-   items:(abst.length?abst:parCat('mob',2)).slice(0,10).map(s=>li('Section '+esc(s.n),pc(s.pq)+' PQ · participation '+(s.part!=null?pc(s.part):'—')+' · '+esc(nomSec(secOf[s.k]||{nom:s.sec}))))}];
- phases.forEach(ph=>{const d=h('div',{class:'card ph','data-n':ph.n,style:'--c:'+ph.c},'<div class="when">'+ph.when+'</div><h3>'+ph.t+'</h3><p>'+ph.p+'</p>'+(ph.items.length?'<ul>'+ph.items.join('')+'</ul>':''));tl.appendChild(d);});
-
- /* ----- Méthode ----- */
- const H=D.H;
- V.meth.appendChild(h('div',{class:'card doc'},
-  '<h3>D’où viennent les chiffres</h3><p>Résultats officiels de l’élection du 5 octobre 2026 par section de vote (Élections Québec), en votes complets : le vote par anticipation et les votes spéciaux sont répartis entre les sections, comme dans l’Atlas électoral. Les tendances depuis 2022 utilisent les estimations de l’Atlas sur les limites actuelles.</p>'+
-  '<h3>Trois façons de gagner des votes</h3><ul>'+
-  '<li><b style="color:var(--mob)">Mobiliser</b> : le PQ est premier dans la section, ou au moins '+H.bastion_pts+' points au-dessus de son score dans la circonscription. Le travail : faire voter nos appuis.</li>'+
-  '<li><b style="color:var(--conv)">Convaincre</b> : le PQ est à '+H.pivot_pts+' points ou moins du premier. Le travail : gagner la section par le porte-à-porte.</li>'+
-  '<li><b style="color:var(--sed)">Séduire</b> : toutes les autres sections. Le travail : aller chercher les électeurs CAQ et QS.</li></ul>'+
-  '<h3>Comment se calcule le potentiel</h3><ul>'+
-  '<li>Faire voter : la moitié des abstentionnistes, multipliée par la part du PQ dans la section (on suppose que les abstentionnistes penchent comme leurs voisins).</li>'+
-  '<li>Convaincre : un électeur CAQ ou QS sur cinq. En 2026, les électeurs qui ont quitté la CAQ sont allés environ une fois au PQ pour trois fois au PCQ.</li></ul>'+
-  '<h3>Priorités</h3><p>Les sections sont classées selon leur potentiel en votes. Priorité 1 : le '+Math.round(H.p1*100)+' % des sections au plus fort potentiel. Priorité 2 : les suivantes, jusqu’à '+Math.round(H.p2*100)+' %. Le reste : plus tard. Un secteur est en priorité 1 quand au moins le tiers de ses sections le sont.</p>'+
-  '<h3>Ce que l’outil ne sait pas</h3><p>Il ne connaît ni les données de pointage, ni les deuxièmes choix, ni la candidature. Ce sont des estimations pour orienter l’effort, à croiser avec la connaissance du terrain.</p>'));
-
- w.appendChild(pied());
- const h0=(location.hash||'').slice(1);montrer(V[h0]?h0:'carte',true);carte();
+function methode(D){
+ const H=D.H||{},fi=h('div',{class:'fiche on',role:'dialog','aria-modal':'true','aria-label':'Méthode'});
+ fi.innerHTML='<div class="carte meth"><button class="x" aria-label="Fermer">✕</button><h3 style="font-size:2.2rem">Comment c’est calculé</h3>'+
+ '<h4>Les couleurs</h4><p>Chaque section est classée selon le nombre de votes que le PQ peut raisonnablement y gagner. Vert : le '+Math.round((H.p1||.3)*100)+' % des sections au plus fort potentiel. Jaune : les suivantes, jusqu’à '+Math.round((H.p2||.65)*100)+' %. Rouge : les autres.</p>'+
+ '<h4>Les votes à gagner</h4><ul><li>Faire voter : la moitié des abstentionnistes, multipliée par la part du PQ dans la section.</li><li>Convaincre : un électeur CAQ ou QS sur cinq. En 2026, les électeurs qui ont quitté la CAQ sont allés environ une fois au PQ pour trois fois au PCQ.</li></ul>'+
+ '<h4>Le travail à faire</h4><p>Recruter et faire voter là où le PQ fait au moins '+(H.bastion_pts||3)+' points de plus que dans l’ensemble de la circonscription. Convaincre là où il est à '+(H.pivot_pts||10)+' points ou moins du premier. Ailleurs, aller chercher les électeurs CAQ et QS.</p>'+
+ '<h4>Le portrait</h4><p>Recensement 2021 de Statistique Canada, par aire de diffusion, reporté sur les sections de vote selon la surface commune et la population. On retient les traits où la section se distingue le plus de la circonscription.</p>'+
+ '<h4>Ce que l’outil ne sait pas</h4><p>Ni le pointage, ni les deuxièmes choix, ni la candidature. À croiser avec la connaissance du terrain.</p></div>';
+ document.body.appendChild(fi);const x=()=>fi.remove();fi.querySelector('.x').onclick=x;fi.addEventListener('click',e=>{if(e.target===fi)x();});
 }
 })();
 </script>

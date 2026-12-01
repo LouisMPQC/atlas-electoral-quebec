@@ -2,7 +2,7 @@ name: Téléchargement du recensement 2021 (Statistique Canada)
 on:
   workflow_dispatch:
   push:
-    paths: ['.github/workflows/recensement.yml', 'scripts/recensement_filtre.py']
+    paths: ['.github/workflows/recensement.yml', 'scripts/recensement_api.py', 'donnees/recensement_ids.txt']
 permissions:
   contents: write
 jobs:
@@ -10,25 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Télécharger les fichiers officiels
-        run: |
-          mkdir -p rec brut && cd brut
-          H=(-A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" -H "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8" -H "Accept-Language: fr-CA,fr;q=0.9,en;q=0.8" -H "Referer: https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/prof/details/download-telecharger.cfm")
-          try() { out=$1; shift; for u in "$@"; do code=$(curl -sSL "${H[@]}" --retry 2 -o "$out" -w '%{http_code}' "$u" || echo 000); echo "$code $u"; if [ "$code" = 200 ] && unzip -tq "$out" >/dev/null 2>&1; then echo "OK $out"; ls -la "$out"; return 0; fi; done; rm -f "$out"; return 0; }
-          S=https://www12.statcan.gc.ca/census-recensement/2021
-          try profil.zip "$S/dp-pd/prof/details/download-telecharger/comp/GetFile.cfm?Lang=E&FILETYPE=CSV&GEONO=006" "$S/dp-pd/prof/details/download-telecharger/comp/GetFile.cfm?Lang=F&FILETYPE=CSV&GEONO=006" "https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/prof/details/download-telecharger/comp/GetFile.cfm?Lang=E&FILETYPE=CSV&GEONO=006_QUEBEC"
-          try ad_limites.zip "$S/geo/sip-pis/boundary-limites/files-fichiers/lda_000b21a_e.zip" "$S/geo/sip-pis/boundary-limites/files-fichiers/lda_000b21a_f.zip"
-          echo "== API SDMX (essai)"
-          curl -sS "${H[@]}" -o sdmx_test.txt -w '%{http_code}\n' "https://api.statcan.gc.ca/census-recensement/profile/sdmx/rest/data/STC_CP,DF_DA/A5.2021S051224250001.1.1.1?format=csv" || true; head -c 600 sdmx_test.txt; echo
-          curl -sS "${H[@]}" -o sdmx_test2.txt -w '%{http_code}\n' "https://api.statcan.gc.ca/census-recensement/profile/sdmx/rest/dataflow/STC_CP" || true; head -c 600 sdmx_test2.txt; echo
-          ls -la
-          [ -f profil.zip ] && [ -f ad_limites.zip ] || { echo "Téléchargement incomplet"; exit 1; }
-          for f in *.zip; do echo "== $f"; unzip -l "$f" | head -20; done
-      - name: Filtrer le Québec (aires de diffusion des divisions de recensement visées)
-        run: |
-          pip install pyshp pyproj >/dev/null
-          python3 scripts/recensement_filtre.py brut rec
-          ls -la rec
+      - name: Télécharger par les services Web de Statistique Canada
+        run: python3 scripts/recensement_api.py rec && ls -la rec
       - name: Publier comme version « recensement »
         env:
           GH_TOKEN: ${{ github.token }}
