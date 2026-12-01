@@ -1,0 +1,30 @@
+name: Sonde (essais d'adresses)
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/sonde.yml']
+jobs:
+  sonde:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          A="https://api.statcan.gc.ca/census-recensement/profile/sdmx/rest"
+          curl -sS "$A/dataflow/STC_CP" | python3 -c "import sys,re;t=sys.stdin.read();[print(m) for m in re.findall(r'<structure:Dataflow id=\"([^\"]+)\"[^>]*>.*?<common:Name xml:lang=\"en\">([^<]+)',t,re.S)]"
+          echo "== structure DF_DA"
+          curl -sS "$A/dataflow/STC_CP/DF_DA/latest?references=all" -o st.xml -w '%{http_code}\n'; ls -la st.xml
+          python3 - <<'P'
+          import re
+          t=open('st.xml').read()
+          print(re.findall(r'<structure:Dimension id="([^"]+)" position="(\d+)"',t))
+          cls=re.findall(r'<structure:Codelist id="([^"]+)"',t);print(cls)
+          m=re.search(r'<structure:Codelist id="CL_CHARACTERISTIC".*?</structure:Codelist>',t,re.S) or re.search(r'<structure:Codelist id="CL_CHAR[^"]*".*?</structure:Codelist>',t,re.S)
+          if m:
+              codes=re.findall(r'<structure:Code id="([^"]+)".*?<common:Name xml:lang="en">([^<]+)',m.group(0),re.S)
+              print(len(codes)); [print(c) for c in codes[:60]]
+          g=re.search(r'<structure:Codelist id="CL_GEO[^"]*".*?</structure:Codelist>',t,re.S)
+          if g: print(re.findall(r'<structure:Code id="([^"]+)"',g.group(0))[:10])
+          P
+          echo "== essais de données"
+          for q in "A5.2021S051224250001.1.1.1" "A5.2021S051224250001..1.1" "A5.2021S051224250001...." ".2021S051224250001..." "A5.2021S05122425....." ; do echo "-- $q"; curl -sS "$A/data/STC_CP,DF_DA/$q?format=csv" | head -c 400; echo; done
+          echo "== géographie"
+          for u in "https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Digital_boundary_files/MapServer?f=json" "https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer?f=json" "https://geo.statcan.gc.ca/geo_wa/rest/services?f=json" "https://www150.statcan.gc.ca/n1/fr/catalogue/92-160-X" "https://open.canada.ca/data/api/action/package_search?q=dissemination%20area%20boundary%202021&rows=5"; do echo "-- $u"; curl -sS -A "Mozilla/5.0" -o o.txt -w '%{http_code}\n' "$u"; head -c 700 o.txt; echo; done
